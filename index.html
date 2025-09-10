@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sai Charan - Physiotherapist & Neurological Specialist</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #4a90a4;
+            --accent-color: #87ceeb;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8fafb;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #2c5aa0 0%, #4a90a4 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #a6c5e8, #a8d4bc),
+                        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwMCIgaGVpZ2h0PSIxMjAwIiB2aWV3Qm94PSIwIDAgMjAwMCAxMjAwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZGVmcz4KPHN0eWxlPgouYntmaWxsOiNmZmZmZmY7b3BhY2l0eTowLjA1O30KPC9zdHlsZT4KPC9kZWZzPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjUwIiBjbGFzcz0iYiIvPgo8Y2lyY2xlIGN4PSI4MDAiIGN5PSI0MDAiIHI9IjMwIiBjbGFzcz0iYiIvPgo8Y2lyY2xlIGN4PSIxNTAwIiBjeT0iNjAwIiByPSI0MCIgY2xhc3M9ImIiLz4KPHN2Zz4K');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #2c5aa0;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.7s forwards;
+        }
+
+        .hero-content .experience {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--white);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.1s forwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInRight 1s ease 0.3s forwards;
+        }
+
+        .doctor-photo {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 5px solid var(--white);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .quote {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-color);
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-color);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+        }
+
+        /* Specialization Section */
+        .specializations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .specialization-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .specialization-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .specialization-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .specialization-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Languages Section */
+        .languages {
+            background: var(--bg-light);
+        }
+
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .language-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .language-item:hover {
+            transform: scale(1.05);
+        }
+
+        .language-flag {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Service Area Section */
+        .service-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .area-card {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(44, 90, 160, 0.3);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--bg-light);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+            width: 30px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+
+        .submit-btn {
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(44, 90, 160, 0.3);
+        }
+
+        /* Testimonials Section */
+        .testimonials-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto 0;
+            overflow: hidden;
+        }
+
+        .testimonial {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial.active {
+            display: block;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: var(--shadow);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .doctor-photo {
+                width: 250px;
+                height: 250px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .language-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+        .imageeee{
+            width: 100%;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">Dr. Sai Charan</div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#specializations" class="nav-link">Specializations</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Dr. Sai Charan</h1>
+                <div class="subtitle">BPT, MPT (NEURO)</div>
+                <div class="experience">4+ Years of Experience in Neurological & Orthopedic Rehabilitation</div>
+                <a href="#contact" class="cta-button">
+                    <i class="fas fa-calendar-check"></i> Book a Consultation
+                </a>
+            </div>
+            <div class="hero-image">
+                <div class="doctor-photo">
+                    <img src="image.png" class="imageeee">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Dr. Sai Charan</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Dr. Sai Charan is a dedicated physiotherapist specializing in neurological rehabilitation with over 4 years of experience in providing comprehensive care to patients across all age groups. His passion for neurology and commitment to improving patients' quality of life drives his practice every day.</p>
+                    
+                    <p>With expertise in both neurological and orthopedic conditions, Dr. Charan combines evidence-based treatment approaches with compassionate care. He believes in empowering patients through education and personalized treatment plans that address not just the symptoms but the root cause of their conditions.</p>
+                    
+                    <p>His multilingual abilities in Telugu, English, and Hindi allow him to connect with a diverse patient population, ensuring clear communication and understanding throughout the treatment process.</p>
+                </div>
+                <div class="quote">
+                    <p>"Dr. Sai Charan's approach to treatment is truly holistic. He doesn't just treat the condition; he treats the person. His patience and expertise helped me regain my mobility after my stroke."</p>
+                    <div class="testimonial-author">- Satisfied Patient</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specializations Section -->
+    <section class="section" id="specializations">
+        <div class="container">
+            <h2 class="section-title">Specializations</h2>
+            <div class="specializations">
+                <div class="specialization-card">
+                    <div class="specialization-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>MPT Neurology</h3>
+                    <p>Specialized treatment for stroke, spinal cord injuries, and neurological disorders</p>
+                </div>
+                <div class="specialization-card">
+                    <div class="specialization-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h3>Orthopedic Conditions</h3>
+                    <p>Comprehensive care for joint pain, fractures, and musculoskeletal disorders</p>
+                </div>
+                <div class="specialization-card">
+                    <div class="specialization-icon">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <h3>Geriatric Rehabilitation</h3>
+                    <p>Specialized care for elderly patients focusing on mobility and independence</p>
+                </div>
+                <div class="specialization-card">
+                    <div class="specialization-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Pediatric Conditions</h3>
+                    <p>Expert care for children with developmental delays and neurological conditions</p>
+                </div>
+                <div class="specialization-card">
+                    <div class="specialization-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Balance & Strength</h3>
+                    <p>Specialized programs to improve balance, coordination, and overall strength</p>
+                </div>
+                <div class="specialization-card">
+                    <div class="specialization-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Cardio Rehabilitation</h3>
+                    <p>Recovery programs for cardiac patients to improve cardiovascular health</p>
+                </div>
+                <div class="specialization-card">
+                    <div class="specialization-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Sports Injuries</h3>
+                    <p>Treatment and prevention of sports-related injuries and performance enhancement</p>
+                </div>
+                <div class="specialization-card">
+                    <div class="specialization-icon">
+                        <i class="fas fa-head-side-brain"></i>
+                    </div>
+                    <h3>Neurological Conditions</h3>
+                    <p>Comprehensive treatment for all types of neurological disorders and conditions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section class="section languages">
+        <div class="container">
+            <h2 class="section-title">Languages Spoken</h2>
+            <div class="language-grid">
+                <div class="language-item">
+                    <div class="language-flag">🇮🇳</div>
+                    <h3>Telugu</h3>
+                    <p>Native Language</p>
+                </div>
+                <div class="language-item">
+                    <div class="language-flag">🇬🇧</div>
+                    <h3>English</h3>
+                    <p>Fluent</p>
+                </div>
+                <div class="language-item">
+                    <div class="language-flag">🇮🇳</div>
+                    <h3>Hindi</h3>
+                    <p>Fluent</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Area Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title">Service Areas</h2>
+            <div class="service-areas">
+                <div class="area-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Suncity</h3>
+                    <p>Home visits and clinic services available</p>
+                </div>
+                <div class="area-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Bandlaguda Jagir</h3>
+                    <p>Comprehensive rehabilitation services</p>
+                </div>
+                <div class="area-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Kalimandir</h3>
+                    <p>Neurological and orthopedic care</p>
+                </div>
+                <div class="area-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Kismathpur</h3>
+                    <p>Specialized therapy sessions</p>
+                </div>
+                <div class="area-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Narsingi</h3>
+                    <p>Complete physiotherapy services</p>
+                </div>
+                <div class="area-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Langerhouse</h3>
+                    <p>Expert rehabilitation programs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Patient Testimonials</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial active">
+                    <div class="testimonial-text">
+                        "Dr. Sai Charan's expertise in neurological rehabilitation helped me regain my independence after a stroke. His compassionate approach made all the difference in my recovery journey."
+                    </div>
+                    <div class="testimonial-author">- Ramesh K., Stroke Recovery Patient</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "The pediatric care my child received was exceptional. Dr. Charan's patience and specialized techniques helped my son with cerebral palsy improve significantly."
+                    </div>
+                    <div class="testimonial-author">- Priya M., Parent</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "As an elderly patient with balance issues, I was hesitant about treatment. Dr. Charan's geriatric rehabilitation program restored my confidence and mobility."
+                    </div>
+                    <div class="testimonial-author">- Lakshmi D., Senior Patient</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone Number</h3>
+                            <p>9550836548</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email Address</h3>
+                            <p>dubasisaicharan@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Consultation Hours</h3>
+                            <p>Mon - Sat: 9:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-home"></i>
+                        <div>
+                            <h3>Home Visits</h3>
+                            <p>Available across all service areas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Book an Appointment</h3>
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Area</label>
+                            <select id="service" name="service" style="width: 100%; padding: 1rem; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                                <option value="">Select Service Area</option>
+                                <option value="suncity">Suncity</option>
+                                <option value="bandlaguda">Bandlaguda Jagir</option>
+                                <option value="kalimandir">Kalimandir</option>
+                                <option value="kismathpur">Kismathpur</option>
+                                <option value="narsingi">Narsingi</option>
+                                <option value="langerhouse">Langerhouse</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="condition">Condition/Concern</label>
+                            <textarea id="condition" name="condition" rows="4" placeholder="Please describe your condition or concern..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Request Appointment
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dr. Sai Charan</h3>
+                    <p>Dedicated to providing comprehensive neurological and orthopedic rehabilitation services with compassionate care.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#specializations">Specializations</a>
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Specializations</h3>
+                    <a href="#specializations">Neurological Rehabilitation</a>
+                    <a href="#specializations">Orthopedic Conditions</a>
+                    <a href="#specializations">Geriatric Care</a>
+                    <a href="#specializations">Pediatric Therapy</a>
+                    <a href="#specializations">Sports Injuries</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> 9550836548</p>
+                    <p><i class="fas fa-envelope"></i> dubasisaicharan@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Mon - Sat: 9:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dr. Sai Charan. All rights reserved. | Professional Physiotherapy Services</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Intersection Observer for section animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Specialization card click effects
+        document.querySelectorAll('.specialization-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove active class from all cards
+                document.querySelectorAll('.specialization-card').forEach(c => c.classList.remove('active'));
+                // Add active class to clicked card
+                this.classList.add('active');
+                
+                // Add pulse effect
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // Service area hover effects
+        document.querySelectorAll('.area-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.background = 'linear-gradient(135deg, #4a90a4 0%, #2c5aa0 100%)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.background = 'linear-gradient(135deg, #2c5aa0 0%, #4a90a4 100%)';
+            });
+        });
+
+        // Testimonials slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial');
+        
+        function showTestimonial(index) {
+            testimonials.forEach(t => t.classList.remove('active'));
+            testimonials[index].classList.add('active');
+        }
+        
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+        
+        // Auto-rotate testimonials every 5 seconds
+        setInterval(nextTestimonial, 5000);
+
+        // Contact form handling
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simple form validation
+            if (!data.name || !data.phone) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Phone number validation (basic)
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(data.phone.replace(/\D/g, ''))) {
+                alert('Please enter a valid 10-digit phone number.');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Thank you! Your appointment request has been submitted. Dr. Sai Charan will contact you soon.');
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // Add floating animation to hero elements
+        function addFloatingAnimation() {
+            const doctorPhoto = document.querySelector('.doctor-photo');
+            if (doctorPhoto) {
+                doctorPhoto.style.animation = 'float 6s ease-in-out infinite';
+            }
+        }
+
+        // Add floating keyframes
+        const floatingKeyframes = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+            }
+        `;
+        
+        const style = document.createElement('style');
+        style.textContent = floatingKeyframes;
+        document.head.appendChild(style);
+        
+        // Initialize floating animation after page load
+        window.addEventListener('load', addFloatingAnimation);
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < hero.offsetHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Add click-to-call functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.contact-item') && e.target.closest('.contact-item').textContent.includes('9550836548')) {
+                window.location.href = 'tel:9550836548';
+            }
+            
+            if (e.target.closest('.contact-item') && e.target.closest('.contact-item').textContent.includes('dubasisaicharan@gmail.com')) {
+                window.location.href = 'mailto:dubasisaicharan@gmail.com';
+            }
+        });
+
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Add scroll indicator
+        function addScrollIndicator() {
+            const scrollIndicator = document.createElement('div');
+            scrollIndicator.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 0%;
+                height: 4px;
+                background: linear-gradient(90deg, #2c5aa0, #4a90a4);
+                z-index: 9999;
+                transition: width 0.3s ease;
+            `;
+            document.body.appendChild(scrollIndicator);
+            
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = (scrollTop / docHeight) * 100;
+                scrollIndicator.style.width = scrollPercent + '%';
+            });
+        }
+        
+        addScrollIndicator();
+
+        // Enhanced specialization card interactions
+        document.querySelectorAll('.specialization-card').forEach((card, index) => {
+            card.addEventListener('mouseenter', function() {
+                // Add stagger effect to other cards
+                document.querySelectorAll('.specialization-card').forEach((otherCard, otherIndex) => {
+                    if (otherIndex !== index) {
+                        otherCard.style.opacity = '0.7';
+                        otherCard.style.transform = 'scale(0.95)';
+                    }
+                });
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                // Reset all cards
+                document.querySelectorAll('.specialization-card').forEach(otherCard => {
+                    otherCard.style.opacity = '1';
+                    otherCard.style.transform = 'scale(1)';
+                });
+            });
+        });
+
+        // Add typing effect to hero title
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect after animations
+        setTimeout(() => {
+            const heroTitle = document.querySelector('.hero-content h1');
+            if (heroTitle) {
+                const originalText = heroTitle.textContent;
+                typeWriter(heroTitle, originalText, 80);
+            }
+        }, 1500);
+
+        // Add section counter animation
+        function animateCounters() {
+            const counters = [
+                { element: '.experience', endValue: 4, suffix: '+ Years' },
+                { element: '.specializations .specialization-card', endValue: 8, suffix: ' Specializations' }
+            ];
+            
+            counters.forEach(counter => {
+                const element = document.querySelector(counter.element);
+                if (element && !element.dataset.animated) {
+                    element.dataset.animated = 'true';
+                    animateValue(element, 0, counter.endValue, 2000, counter.suffix);
+                }
+            });
+        }
+        
+        function animateValue(element, start, end, duration, suffix) {
+            let startTime = null;
+            
+            function animate(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                const timeElapsed = currentTime - startTime;
+                const progress = Math.min(timeElapsed / duration, 1);
+                
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value + suffix;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+
+        // Initialize all interactive features
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add subtle animations to elements as they come into view
+            const animationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            // Observe elements for animation
+            document.querySelectorAll('.specialization-card, .language-item, .area-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                animationObserver.observe(el);
+            });
+        });
+
+        console.log('Dr. Sai Charan Portfolio Website Loaded Successfully! 🏥✨');
+    </script>
+</body>
+</html>
